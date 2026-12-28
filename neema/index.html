@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Captured by Nelly | Event content creator, Cleveland, OH (sample homepage)</title>
+<title>Captured by Nelly | Event content creator, Cleveland, OH (private preview)</title>
 <meta name="description" content="Sample homepage idea for Captured by Nelly, event content creator in Cleveland, OH. Not a live site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,10 +58,19 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero{position:relative;overflow:hidden;padding:84px 0 96px}
 .hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70%;height:120%;background:radial-gradient(closest-side,rgba(233,162,75,.20),transparent 70%);pointer-events:none}
 .hero::after{content:"";position:absolute;inset:auto auto -30% -15%;width:60%;height:90%;background:radial-gradient(closest-side,rgba(217,119,107,.14),transparent 70%);pointer-events:none}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.hero{min-height:min(86vh,760px);display:flex;align-items:center;text-align:center;padding:96px 0}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,11,.50) 0%,rgba(13,12,11,.58) 55%,rgba(13,12,11,.95) 100%)}
+.hero::before,.hero::after{display:none}
+.hero .wrap{position:relative;z-index:1;display:block}
+.hero h1{text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.hero .lead{margin-inline:auto;color:#e4ddcf}
+.hero .cta-row{justify-content:center}
+.hero .microproof{justify-content:center;color:#cfc7ba}
 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-2);font-weight:500}
 .kicker::before{content:"";width:28px;height:1px;background:var(--amber)}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(54px,7.6vw,104px);line-height:.98;letter-spacing:-.015em;margin:22px 0 26px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(54px,7.6vw,104px);line-height:.98;letter-spacing:-.015em;margin:0 0 26px}
 h1 em{color:var(--amber);font-style:italic}
 .lead{font-size:clamp(18px,1.6vw,21px);color:#cfc7ba;max-width:520px;line-height:1.55}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
@@ -80,6 +89,8 @@ h1 em{color:var(--amber);font-style:italic}
 .p2.float{animation-delay:-2s}.p3.float{animation-delay:-4s}
 @keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
 .screen::before{content:"";position:absolute;inset:0;background:var(--g);}
+.screen>img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.screen.photo::before{display:none}
 .screen .glow{position:absolute;width:140%;aspect-ratio:1;left:-20%;top:12%;background:radial-gradient(closest-side,var(--glow),transparent 70%);filter:blur(6px)}
 .screen .grain{position:absolute;inset:0;opacity:.28;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 .screen .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 28%,transparent 55%,rgba(0,0,0,.72))}
@@ -243,7 +254,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="sample"><b>Sample homepage idea</b> made by Clever Akilimali for Neema. Not a live site. Text comes from the Instagram bio; visuals, packages and reviews are placeholders.</div>
+<div class="sample"><b>Sample homepage idea</b> made by Clever Akilimali for Neema. Not a live site. Text comes from the Instagram bio, and the photos are frames from your own reels, shown here only as a preview for you. Packages, prices and reviews are placeholders.</div>
 
 <header class="nav">
   <div class="wrap">
@@ -261,11 +272,11 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
 
 <main id="main">
 <!-- HERO -->
-<section class="hero" id="top" style="padding-bottom:96px">
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"><img src="assets/hero-bg.jpg" alt=""></div>
   <div class="wrap">
     <div>
-      <span class="kicker reveal">Event content creator · Cleveland, OH</span>
-      <h1 class="reveal d1">We capture <em>joy,</em><br>not just reels.</h1>
+            <h1 class="reveal d1">We capture <em>joy,</em><br>not just reels.</h1>
       <p class="lead reveal d2">Short-form video for the events people never want to forget. Based in Cleveland, Ohio, and ready to travel wherever your celebration is.</p>
       <div class="cta-row reveal d3">
         <a class="btn btn-amber" href="#book">Book your date
@@ -279,20 +290,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
       </div>
     </div>
 
-    <div class="stage reveal d2" aria-hidden="true">
-      <div class="phone p1 float"><div class="screen g-teal"><div class="glow"></div><div class="grain"></div><div class="shade"></div>
-        <div class="s-top"><span>Reels</span><span>●●●</span></div>
-        <div class="s-play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
-        <div class="s-bot"><div class="s-user"><b></b>capturedby_nelly</div><div class="s-cap">Your event reel goes here</div><div class="s-bar"><i style="--w:62%"></i></div></div></div></div>
-      <div class="phone p2 float"><div class="screen g-amber"><div class="glow"></div><div class="grain"></div><div class="shade"></div>
-        <div class="s-top"><span>Reels</span><span>●●●</span></div>
-        <div class="s-play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
-        <div class="s-bot"><div class="s-user"><b></b>capturedby_nelly</div><div class="s-cap">We capture joy, not just reels.</div><div class="s-bar"><i style="--w:34%"></i></div></div></div></div>
-      <div class="phone p3 float"><div class="screen g-rose"><div class="glow"></div><div class="grain"></div><div class="shade"></div>
-        <div class="s-top"><span>Reels</span><span>●●●</span></div>
-        <div class="s-play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
-        <div class="s-bot"><div class="s-user"><b></b>capturedby_nelly</div><div class="s-cap">Your event reel goes here</div><div class="s-bar"><i style="--w:81%"></i></div></div></div></div>
-    </div>
   </div>
 </section>
 
@@ -309,21 +306,30 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
 <section id="work">
   <div class="wrap">
     <div class="head">
-      <div class="reveal"><span class="eyebrow">Selected work</span><h2>Moments that <em>move.</em></h2><p class="sub">Your best reels sit here, in the order you choose.</p></div>
+      <div class="reveal"><span class="eyebrow">Selected work</span><h2>Moments that <em>move.</em></h2><p class="sub">Frames from your own reels. On the live site, each one plays.</p></div>
       <a class="btn btn-ghost reveal d1" href="https://www.instagram.com/capturedby_nelly/" target="_blank" rel="noopener">See more on Instagram</a>
     </div>
     <div class="work">
-      <article class="tile big reveal"><div class="screen g-amber"><div class="glow"></div><div class="grain"></div><div class="shade"></div></div>
-        <span class="tag">Sample</span><div class="s-play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
-        <div class="label"><b>Your featured event</b><span>Highlight reel</span></div></article>
-      <article class="tile reveal d1"><div class="screen g-teal"><div class="glow"></div><div class="grain"></div><div class="shade"></div></div>
-        <span class="tag">Sample</span><div class="s-play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
-        <div class="label"><b>Celebrations</b><span>Reel</span></div></article>
-      <article class="tile reveal d2"><div class="screen g-rose"><div class="glow"></div><div class="grain"></div><div class="shade"></div></div>
-        <span class="tag">Sample</span><div class="s-play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
-        <div class="label"><b>On location</b><span>Travel</span></div></article>
+      <article class="tile big reveal"><div class="screen photo"><img class="ph" src="assets/firstlook.jpg" alt="First look" style="object-position:50% 40%"><div class="shade"></div></div>
+        <span class="tag">Wedding</span><div class="s-play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
+        <div class="label"><b>First look</b><span>Reel</span></div></article>
+      <article class="tile  reveal d1"><div class="screen photo"><img class="ph" src="assets/groomsmen.jpg" alt="The groomsmen" style="object-position:50% 40%"><div class="shade"></div></div>
+        <span class="tag">Wedding</span><div class="s-play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
+        <div class="label"><b>The groomsmen</b><span>Reel</span></div></article>
+      <article class="tile  reveal d2"><div class="screen photo"><img class="ph" src="assets/robe.jpg" alt="A moment for the robe" style="object-position:50% 35%"><div class="shade"></div></div>
+        <span class="tag">Wedding</span><div class="s-play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
+        <div class="label"><b>A moment for the robe</b><span>Reel</span></div></article>
+      <article class="tile big reveal"><div class="screen photo"><img class="ph" src="assets/venue.jpg" alt="Reception" style="object-position:50% 45%"><div class="shade"></div></div>
+        <span class="tag">Wedding</span><div class="s-play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
+        <div class="label"><b>Reception</b><span>Reel</span></div></article>
+      <article class="tile  reveal d1"><div class="screen photo"><img class="ph" src="assets/celebration.jpg" alt="Celebration" style="object-position:50% 40%"><div class="shade"></div></div>
+        <span class="tag">Wedding</span><div class="s-play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
+        <div class="label"><b>Celebration</b><span>Reel</span></div></article>
+      <article class="tile  reveal d2"><div class="screen photo"><img class="ph" src="assets/canada.jpg" alt="Reception in Canada" style="object-position:50% 40%"><div class="shade"></div></div>
+        <span class="tag">Wedding</span><div class="s-play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
+        <div class="label"><b>Reception in Canada</b><span>Reel</span></div></article>
     </div>
-    <p class="note reveal">Placeholders. On the real site these are your own videos, uploaded by you, so every clip stays yours.</p>
+    <p class="note reveal">Frames taken from your own Instagram reels, shown as a preview only. On the real site these are your original videos, uploaded by you, so every clip stays yours.</p>
   </div>
 </section>
 
@@ -436,7 +442,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
       <div><a class="brand" href="#top">Captured by <i>Nelly</i></a><p>Event content creator in Cleveland, Ohio. Travelling worldwide.</p></div>
       <div class="flinks"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="https://www.instagram.com/capturedby_nelly/" target="_blank" rel="noopener">Instagram</a></div>
     </div>
-    <div class="credit"><span>Sample homepage, not a live site. Not affiliated with Captured by Nelly.</span><span>Idea by Clever Akilimali · PTV Agency</span></div>
+    <div class="credit"><span>Sample homepage, not a live site. Not affiliated with Captured by Nelly. Photos: frames from @capturedby_nelly, preview only.</span><span>Idea by Clever Akilimali · PTV Agency</span></div>
   </div>
 </footer>
 
