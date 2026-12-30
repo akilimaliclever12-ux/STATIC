@@ -1,0 +1,8 @@
+:HL["/STATIC/thhp-drc/nextstatic/static/chunks/1nrobsckt_f_m.css","style"]
+:HL["/STATIC/thhp-drc/nextstatic/static/media/4d759cc6bdbb85a5-s.p.3vazg7altfw31.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/STATIC/thhp-drc/nextstatic/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":{"n":"slug","t":"d","k":"eloge-bahige","s":[]},"h":96,"c":"$Q4"}]]
+2:[["children",{"s":"team","h":96,"c":"$Q3"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"fr","s":[]},"h":112,"c":"$Q2"}]]
+0:{"b":"2K2EN0pvQD0vOYCu5G5H0","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
