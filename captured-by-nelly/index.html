@@ -8,12 +8,14 @@
 <!-- PRIVATE PREVIEW: keep these two lines until Nelly has approved the site and Clever says it can go live. -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d0c0b">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/08-full.webp" imagesrcset="img/08-card.webp 600w, img/08-full.webp 1200w, img/08-hero.webp 1728w" imagesizes="100vw">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <!-- PRIVATE PREVIEW BAR: delete this one div when the site goes live. -->
 <div class="preview-bar" role="note"><b>Private preview.</b> Not published yet. Photos and text are waiting for Nelly's approval.</div>
@@ -37,7 +39,7 @@
     </div>
     <div class="wrap hero-copy">
       <p class="eyebrow">Event content creator &middot; Cleveland, OH</p>
-      <h1 id="hero-title">We capture joy,<br><em>not just reels.</em></h1>
+      <h1 id="hero-title"><span class="ln"><span>We capture joy,</span></span> <span class="ln"><span><em>not just reels.</em></span></span></h1>
       <p class="lede">Short-form video for the weddings and celebrations people never want to forget. Based in Cleveland, Ohio, and ready to travel wherever the celebration is.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#work">See the work</a>
@@ -49,8 +51,16 @@
         <div><dt>Specialty</dt><dd>Short-form video</dd></div>
       </dl>
     </div>
-    <span class="chip">Wedding day, behind the lens</span>
+    <span class="chip"><b class="rec" aria-hidden="true"></b>Wedding day, behind the lens</span>
   </section>
+
+  <!-- Slow ticker (decorative) -->
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Weddings</span><span>Celebrations</span><span>Short-form video</span><span>Cleveland, Ohio</span><span>Travels worldwide</span>
+      <span>Weddings</span><span>Celebrations</span><span>Short-form video</span><span>Cleveland, Ohio</span><span>Travels worldwide</span>
+    </div>
+  </div>
 
   <!-- WORK -->
   <section class="work" id="work" aria-labelledby="work-title">
@@ -67,10 +77,6 @@
         <li class="reveal"><a class="tile" href="img/01-full.webp"><img src="img/01-card.webp" srcset="img/01-card.webp 600w, img/01-full.webp 1200w" sizes="(min-width: 900px) 22vw, 46vw" width="1200" height="2130" loading="lazy" alt="A videographer in a black vest and red tie holds her phone high on a gimbal, standing in front of a tall white wedding cake and a wall of pink and white flowers."><span class="tile-label">Wedding</span></a></li>
         <li class="reveal"><a class="tile" href="img/03-full.webp"><img src="img/03-card.webp" srcset="img/03-card.webp 600w, img/03-full.webp 1200w" sizes="(min-width: 900px) 22vw, 46vw" width="1200" height="2130" loading="lazy" alt="She sits on a gold chair with one leg raised, filming herself on a phone gimbal in front of an arched white backdrop and roses."><span class="tile-label">Wedding</span></a></li>
         <li class="reveal"><a class="tile" href="img/07-full.webp"><img src="img/07-card.webp" srcset="img/07-card.webp 600w, img/07-full.webp 1200w" sizes="(min-width: 900px) 22vw, 46vw" width="1200" height="2130" loading="lazy" alt="Standing on a white dance floor, she aims her phone upward to film, a wedding cake on a gold stand behind her."><span class="tile-label">Wedding</span></a></li>
-        <li class="reveal"><a class="tile" href="img/04-full.webp"><img src="img/04-card.webp" srcset="img/04-card.webp 600w, img/04-full.webp 1200w" sizes="(min-width: 900px) 22vw, 46vw" width="1200" height="2130" loading="lazy" alt="Seated on a chair with her phone raised, she films a quiet moment in front of glowing butterfly lights and flowers."><span class="tile-label">Wedding</span></a></li>
-        <li class="reveal"><a class="tile" href="img/16-full.webp"><img src="img/16-card.webp" srcset="img/16-card.webp 600w, img/16-full.webp 1200w" sizes="(min-width: 900px) 22vw, 46vw" width="1200" height="2130" loading="lazy" alt="Her phone stretched high above her, she films from the dance floor beside a cake stand, the wedding hall glowing behind."><span class="tile-label">Wedding</span></a></li>
-        <li class="reveal"><a class="tile" href="img/02-full.webp"><img src="img/02-card.webp" srcset="img/02-card.webp 600w, img/02-full.webp 1200w" sizes="(min-width: 900px) 22vw, 46vw" width="1200" height="2130" loading="lazy" alt="Legs crossed, she leans on the dance floor checking a shot on her phone, the floral stage lit warmly behind her."><span class="tile-label">Wedding</span></a></li>
-        <li class="reveal"><a class="tile" href="img/08-full.webp"><img src="img/08-card.webp" srcset="img/08-card.webp 600w, img/08-full.webp 1200w" sizes="(min-width: 900px) 22vw, 46vw" width="1200" height="2130" loading="lazy" alt="She stands beside a chair with her phone held up, framing a shot of the wedding stage and its tall cake."><span class="tile-label">Wedding</span></a></li>
         <li class="reveal"><a class="tile" href="img/15-full.webp"><img src="img/15-card.webp" srcset="img/15-card.webp 600w, img/15-full.webp 1200w" sizes="(min-width: 900px) 22vw, 46vw" width="1200" height="2130" loading="lazy" alt="A wide view of the wedding hall: chandeliers, flower walls and a white floor, with her seated small in the frame, filming."><span class="tile-label">Wedding</span></a></li>
       </ul>
 

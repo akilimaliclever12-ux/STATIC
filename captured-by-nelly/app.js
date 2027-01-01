@@ -19,11 +19,52 @@
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     items.forEach(function (el, i) {
       // light stagger for neighbours in the gallery
-      if (el.parentElement && el.parentElement.id === "gallery") el.style.transitionDelay = (i % 4) * 70 + "ms";
+      if (el.parentElement && el.parentElement.id === "gallery") el.style.setProperty("--d", (i % 4) * 140 + "ms");
       io.observe(el);
     });
   } else {
     items.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  // Scroll: thin progress line, slow hero photo, and the portfolio wall drifting at two speeds.
+  var bar = doc.getElementById("progress");
+  var heroBg = doc.querySelector(".hero-bg");
+  var wall = Array.prototype.slice.call(doc.querySelectorAll("#gallery > li"));
+  var ticking = false;
+  function frame() {
+    ticking = false;
+    var y = window.scrollY, max = Math.max(1, doc.documentElement.scrollHeight - window.innerHeight);
+    if (bar) bar.style.transform = "scaleX(" + Math.min(1, y / max).toFixed(4) + ")";
+    if (reduce) return;
+    if (heroBg && y < window.innerHeight * 1.2) heroBg.style.translate = "0 " + Math.min(110, y * 0.22).toFixed(1) + "px";
+    var mid = window.innerHeight / 2;
+    wall.forEach(function (li, i) {
+      var r = li.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
+      var d = (r.top + r.height / 2 - mid) * (i % 2 ? -0.06 : 0.06);
+      li.style.translate = "0 " + Math.max(-34, Math.min(34, d)).toFixed(1) + "px";
+    });
+  }
+  function request() { if (!ticking) { ticking = true; window.requestAnimationFrame(frame); } }
+  window.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", request);
+  frame();
+
+  // Photos lean a little toward the pointer (mouse only).
+  if (!reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    doc.querySelectorAll("#gallery .tile").forEach(function (t) {
+      t.addEventListener("pointermove", function (e) {
+        var r = t.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+        t.classList.add("tilting");
+        t.style.setProperty("--ry", (px * 7).toFixed(2) + "deg");
+        t.style.setProperty("--rx", (-py * 7).toFixed(2) + "deg");
+      });
+      t.addEventListener("pointerleave", function () {
+        t.classList.remove("tilting");
+        t.style.setProperty("--ry", "0deg"); t.style.setProperty("--rx", "0deg");
+      });
+    });
   }
 
   // Reels: play muted while on screen, tap one to hear it (only one has sound at a time).
@@ -63,6 +104,7 @@
   function show(i) {
     current = (i + tiles.length) % tiles.length;
     var a = tiles[current], thumb = a.querySelector("img");
+    img.classList.remove("swap"); void img.offsetWidth; img.classList.add("swap");
     img.src = a.getAttribute("href");
     img.alt = thumb ? thumb.alt : "";
     cap.textContent = thumb ? thumb.alt : "";
